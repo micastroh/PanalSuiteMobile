@@ -22,3 +22,4 @@ class ExampleInstrumentedTest {
         assertEquals("cl.panalbit.panalsuite", appContext.packageName)
     }
 }
+/// hola
