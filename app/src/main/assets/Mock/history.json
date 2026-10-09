@@ -1,0 +1,5 @@
+[
+  {"id":"h1","ticketId":"T-001","author":"Ana Soto","action":"Ticket created","createdAt":"2026-10-01T09:00"},
+  {"id":"h2","ticketId":"T-001","author":"Marta Vega","action":"Assigned to Luis Rojas","createdAt":"2026-10-01T09:30"},
+  {"id":"h3","ticketId":"T-002","author":"Ana Soto","action":"Ticket created","createdAt":"2026-10-02T11:15"}
+]
