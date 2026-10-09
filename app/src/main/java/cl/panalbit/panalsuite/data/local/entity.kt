@@ -3,6 +3,11 @@ package cl.panalbit.panalsuite.data.local
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import cl.panalbit.panalsuite.domain.Comment
+import cl.panalbit.panalsuite.domain.HistoryEntry
+import cl.panalbit.panalsuite.domain.Priority
+import cl.panalbit.panalsuite.domain.Status
+import cl.panalbit.panalsuite.domain.Ticket
 
 @Entity(tableName = "tickets")
 data class TicketEntity(
@@ -50,3 +55,21 @@ data class PendingChangeEntity(
     val author: String,
     val createdAt: String
 )
+
+fun Ticket.toEntity() = TicketEntity(
+    id, flowType, category, priority.name, status.name, createdAt, updatedAt,
+    branch, requesterId, resolverTeam, assigneeId, description,
+    latitude, longitude, attachments.joinToString(",")
+)
+
+fun TicketEntity.toDomain() = Ticket(
+    id, flowType, category, Priority.valueOf(priority), Status.valueOf(status),
+    createdAt, updatedAt, branch, requesterId, resolverTeam, assigneeId, description,
+    latitude, longitude, attachments.split(",").filter { it.isNotBlank() }
+)
+
+fun Comment.toEntity() = CommentEntity(id, ticketId, author, text, createdAt)
+fun CommentEntity.toDomain() = Comment(id, ticketId, author, text, createdAt)
+
+fun HistoryEntry.toEntity() = HistoryEntity(id, ticketId, author, action, createdAt)
+fun HistoryEntity.toDomain() = HistoryEntry(id, ticketId, author, action, createdAt)
