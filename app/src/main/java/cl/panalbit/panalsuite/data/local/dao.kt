@@ -39,3 +39,32 @@ interface CommentDao {
     suspend fun deleteByTicket(ticketId: String)
 }
 
+@Dao
+interface HistoryDao {
+    @Query("SELECT * FROM history WHERE ticketId = :ticketId ORDER BY createdAt DESC")
+    fun observeByTicket(ticketId: String): Flow<List<HistoryEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(items: List<HistoryEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(item: HistoryEntity)
+
+    @Query("DELETE FROM history WHERE ticketId = :ticketId")
+    suspend fun deleteByTicket(ticketId: String)
+}
+
+@Dao
+interface PendingChangeDao {
+    @Query("SELECT * FROM pending_changes ORDER BY id ASC")
+    suspend fun getAll(): List<PendingChangeEntity>
+
+    @Query("SELECT COUNT(*) FROM pending_changes")
+    fun observeCount(): Flow<Int>
+
+    @Insert
+    suspend fun insert(item: PendingChangeEntity)
+
+    @Query("DELETE FROM pending_changes WHERE id = :id")
+    suspend fun delete(id: Long)
+}
