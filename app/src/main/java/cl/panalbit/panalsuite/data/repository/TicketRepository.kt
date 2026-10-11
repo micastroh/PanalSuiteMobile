@@ -47,6 +47,7 @@ class TicketRepository(
     fun observePendingCount(): Flow<Int> = pendingDao.observeCount()
 
     suspend fun refreshTickets(): Result<Unit> = safeCall {
+        syncPending()
         val remote = api.getTickets()
         db.withTransaction {
             ticketDao.clear()
@@ -95,6 +96,29 @@ class TicketRepository(
         } catch (e: HttpException) {
             Result.failure(e)
         }
+
+    suspend fun syncPending(): Int {
+        var synced = 0
+        for (change in pendingDao.getAll()) {
+            try {
+                if (change.newStatus != null) {
+                    api.updateTicket(
+                        change.ticketId,
+                        TicketUpdate(status = Status.valueOf(change.newStatus), updatedBy = change.author)
+                    )
+                } else if (change.commentText != null) {
+                    api.addComment(change.ticketId, CommentRequest(change.author, change.commentText))
+                }
+                pendingDao.delete(change.id)
+                synced++
+            } catch (e: HttpException) {
+                pendingDao.delete(change.id)
+            } catch (e: IOException) {
+                break
+            }
+        }
+        return synced
+    }
 
     private suspend fun queueStatusChange(ticket: Ticket, newStatus: Status, author: String) {
         val timestamp = now()
