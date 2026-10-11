@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import retrofit2.HttpException
 
 data class SyncInfo(val isOffline: Boolean, val pendingChanges: Int) {
@@ -38,6 +39,34 @@ class TicketListViewModel(
     ) { tickets, status, query, hasLoaded, error ->
         buildState(tickets, status, query, hasLoaded, error)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)
+
+    val syncInfo: StateFlow<SyncInfo> = combine(
+        _isOffline, repository.observePendingCount()
+    ) { offline, pending ->
+        SyncInfo(offline, pending)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SyncInfo(false, 0))
+
+    init {
+        refresh()
+    }
+
+    fun refresh() {
+        if (_isRefreshing.value) return
+        viewModelScope.launch {
+            _isRefreshing.value = true
+            repository.refreshTickets()
+                .onSuccess {
+                    _error.value = null
+                    _isOffline.value = false
+                }
+                .onFailure { e ->
+                    _isOffline.value = e is IOException
+                    _error.value = errorMessage(e)
+                }
+            _hasLoaded.value = true
+            _isRefreshing.value = false
+        }
+    }
 
     fun setStatusFilter(status: Status?) {
         _statusFilter.value = status
