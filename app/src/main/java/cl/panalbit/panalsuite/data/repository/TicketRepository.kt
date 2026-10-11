@@ -1,8 +1,11 @@
 package cl.panalbit.panalsuite.data.repository
 
+import androidx.room.withTransaction
 import cl.panalbit.panalsuite.data.local.AppDatabase
 import cl.panalbit.panalsuite.data.local.toDomain
+import cl.panalbit.panalsuite.data.local.toEntity
 import cl.panalbit.panalsuite.data.remote.ApiService
+import cl.panalbit.panalsuite.data.remote.CreateTicketRequest
 import cl.panalbit.panalsuite.domain.Comment
 import cl.panalbit.panalsuite.domain.HistoryEntry
 import cl.panalbit.panalsuite.domain.Ticket
@@ -36,6 +39,31 @@ class TicketRepository(
         historyDao.observeByTicket(ticketId).map { list -> list.map { it.toDomain() } }
 
     fun observePendingCount(): Flow<Int> = pendingDao.observeCount()
+
+    suspend fun refreshTickets(): Result<Unit> = safeCall {
+        val remote = api.getTickets()
+        db.withTransaction {
+            ticketDao.clear()
+            ticketDao.upsertAll(remote.map { it.toEntity() })
+        }
+    }
+
+    suspend fun refreshDetail(ticketId: String): Result<Unit> = safeCall {
+        val comments = api.getComments(ticketId)
+        val history = api.getHistory(ticketId)
+        db.withTransaction {
+            commentDao.deleteByTicket(ticketId)
+            commentDao.upsertAll(comments.map { it.toEntity() })
+            historyDao.deleteByTicket(ticketId)
+            historyDao.upsertAll(history.map { it.toEntity() })
+        }
+    }
+
+    suspend fun createTicket(request: CreateTicketRequest): Result<Ticket> = safeCall {
+        val created = api.createTicket(request)
+        ticketDao.upsert(created.toEntity())
+        created
+    }
 
     private suspend fun <T> safeCall(block: suspend () -> T): Result<T> = try {
         Result.success(block())
