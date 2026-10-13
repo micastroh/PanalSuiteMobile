@@ -7,4 +7,15 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="status_new">#1565C0</color>
+    <color name="status_assigned">#6A1B9A</color>
+    <color name="status_in_progress">#00838F</color>
+    <color name="status_resolved">#2E7D32</color>
+    <color name="status_closed">#616161</color>
+
+    <color name="priority_low">#546E7A</color>
+    <color name="priority_medium">#B26A00</color>
+    <color name="priority_high">#E65100</color>
+    <color name="priority_critical">#B71C1C</color>
 </resources>
