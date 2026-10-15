@@ -50,7 +50,7 @@ class TicketRepository(
         syncPending()
         val remote = api.getTickets()
         db.withTransaction {
-            ticketDao.clear()
+            if (pendingDao.getAll().isEmpty()) ticketDao.clear()
             ticketDao.upsertAll(remote.map { it.toEntity() })
         }
     }
