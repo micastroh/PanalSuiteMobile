@@ -29,9 +29,9 @@ data class DetailUiState(
 enum class DetailMessage { SAVED, QUEUED, FORBIDDEN, ERROR }
 
 class TicketDetailViewModel(
-    val repository: TicketRepository,
+    private val repository: TicketRepository,
     private val authRepository: AuthRepository,
-    val ticketId: String
+    private val ticketId: String
 ) : ViewModel() {
 
     val state: StateFlow<DetailUiState> = combine(
@@ -42,10 +42,10 @@ class TicketDetailViewModel(
         DetailUiState(ticket, comments, history)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DetailUiState())
 
-    val _user = MutableStateFlow<User?>(null)
+    private val _user = MutableStateFlow<User?>(null)
     val user: StateFlow<User?> = _user.asStateFlow()
 
-    val _message = MutableStateFlow<DetailMessage?>(null)
+    private val _message = MutableStateFlow<DetailMessage?>(null)
     val message: StateFlow<DetailMessage?> = _message.asStateFlow()
 
     init {
@@ -54,33 +54,33 @@ class TicketDetailViewModel(
             repository.refreshDetail(ticketId)
         }
     }
-}
 
-fun TicketDetailViewModel.changeStatus(newStatus: Status) {
-    val ticket = state.value.ticket ?: return
-    val author = _user.value?.name ?: return
-    if (ticket.status == newStatus) return
-    viewModelScope.launch {
-        repository.changeStatus(ticket, newStatus, author).report(this@changeStatus)
+    fun changeStatus(newStatus: Status) {
+        val ticket = state.value.ticket ?: return
+        val author = _user.value?.name ?: return
+        if (ticket.status == newStatus) return
+        viewModelScope.launch {
+            repository.changeStatus(ticket, newStatus, author).report()
+        }
     }
-}
 
-fun TicketDetailViewModel.sendComment(text: String) {
-    val clean = text.trim()
-    val author = _user.value?.name ?: return
-    if (clean.isEmpty()) return
-    viewModelScope.launch {
-        repository.addComment(ticketId, author, clean).report(this@sendComment)
+    fun sendComment(text: String) {
+        val clean = text.trim()
+        val author = _user.value?.name ?: return
+        if (clean.isEmpty()) return
+        viewModelScope.launch {
+            repository.addComment(ticketId, author, clean).report()
+        }
     }
-}
 
-fun TicketDetailViewModel.onMessageShown() {
-    _message.value = null
-}
+    fun onMessageShown() {
+        _message.value = null
+    }
 
-private fun Result<SaveResult>.report(viewModel: TicketDetailViewModel) {
-    viewModel._message.value = fold(
-        onSuccess = { if (it == SaveResult.SYNCED) DetailMessage.SAVED else DetailMessage.QUEUED },
-        onFailure = { if (it is HttpException && it.code() == 403) DetailMessage.FORBIDDEN else DetailMessage.ERROR }
-    )
+    private fun Result<SaveResult>.report() {
+        _message.value = fold(
+            onSuccess = { if (it == SaveResult.SYNCED) DetailMessage.SAVED else DetailMessage.QUEUED },
+            onFailure = { if (it is HttpException && it.code() == 403) DetailMessage.FORBIDDEN else DetailMessage.ERROR }
+        )
+    }
 }
