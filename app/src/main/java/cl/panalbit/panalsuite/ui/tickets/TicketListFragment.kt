@@ -7,7 +7,9 @@ import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.fragment.findNavController
@@ -17,6 +19,7 @@ import cl.panalbit.panalsuite.appContainer
 import cl.panalbit.panalsuite.databinding.FragmentTicketListBinding
 import cl.panalbit.panalsuite.domain.Permissions
 import cl.panalbit.panalsuite.domain.Status
+import cl.panalbit.panalsuite.ui.common.UiState
 import cl.panalbit.panalsuite.ui.common.label
 import com.google.android.material.chip.Chip
 import kotlinx.coroutines.flow.first
@@ -62,6 +65,14 @@ class TicketListFragment : Fragment(R.layout.fragment_ticket_list) {
 
         setupFilterChips()
         showSessionInfo()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.uiState.collect { render(it) } }
+                launch { viewModel.isRefreshing.collect { binding.swipe.isRefreshing = it } }
+                launch { viewModel.syncInfo.collect { renderSync(it) } }
+            }
+        }
     }
 
     private fun setupFilterChips() {
@@ -89,6 +100,31 @@ class TicketListFragment : Fragment(R.layout.fragment_ticket_list) {
             val user = appContainer.authRepository.session.first()?.user ?: return@launch
             binding.tvUser.text = "${user.name} · ${user.role.name.lowercase().replaceFirstChar { it.uppercase() }}"
             binding.fabNew.isVisible = Permissions.canCreate(user.role)
+        }
+    }
+
+    private fun render(state: UiState<List<cl.panalbit.panalsuite.domain.Ticket>>) = with(binding) {
+        progress.isVisible = state is UiState.Loading
+        when (state) {
+            is UiState.Loading -> tvMessage.isVisible = false
+            is UiState.Error -> {
+                tvMessage.text = state.message
+                tvMessage.isVisible = true
+                adapter.submitList(emptyList())
+            }
+            is UiState.Success -> {
+                adapter.submitList(state.data)
+                tvMessage.text = getString(R.string.empty_tickets)
+                tvMessage.isVisible = state.data.isEmpty()
+            }
+        }
+    }
+
+    private fun renderSync(info: SyncInfo) = with(binding) {
+        tvSync.isVisible = info.visible
+        tvSync.text = when {
+            info.pendingChanges > 0 -> getString(R.string.sync_pending, info.pendingChanges)
+            else -> getString(R.string.sync_offline)
         }
     }
 
