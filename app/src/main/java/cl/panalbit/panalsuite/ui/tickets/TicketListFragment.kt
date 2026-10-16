@@ -3,8 +3,11 @@ package cl.panalbit.panalsuite.ui.tickets
 import android.os.Bundle
 import android.view.View
 import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.fragment.findNavController
@@ -12,6 +15,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import cl.panalbit.panalsuite.R
 import cl.panalbit.panalsuite.appContainer
 import cl.panalbit.panalsuite.databinding.FragmentTicketListBinding
+import cl.panalbit.panalsuite.domain.Permissions
+import cl.panalbit.panalsuite.domain.Status
+import cl.panalbit.panalsuite.ui.common.label
+import com.google.android.material.chip.Chip
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 class TicketListFragment : Fragment(R.layout.fragment_ticket_list) {
 
@@ -31,6 +40,8 @@ class TicketListFragment : Fragment(R.layout.fragment_ticket_list) {
         )
     }
 
+    private val chipStatus = mutableMapOf<Int, Status?>()
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentTicketListBinding.bind(view)
@@ -38,8 +49,46 @@ class TicketListFragment : Fragment(R.layout.fragment_ticket_list) {
         binding.rv.layoutManager = LinearLayoutManager(requireContext())
         binding.rv.adapter = adapter
         binding.swipe.setOnRefreshListener { viewModel.refresh() }
+        binding.etSearch.doAfterTextChanged { viewModel.setQuery(it.toString()) }
         binding.fabNew.setOnClickListener {
             findNavController().navigate(R.id.action_ticketList_to_create)
+        }
+        binding.btnLogout.setOnClickListener {
+            viewLifecycleOwner.lifecycleScope.launch {
+                appContainer.authRepository.logout()
+                findNavController().navigate(R.id.action_ticketList_to_login)
+            }
+        }
+
+        setupFilterChips()
+        showSessionInfo()
+    }
+
+    private fun setupFilterChips() {
+        val options: List<Pair<String, Status?>> =
+            listOf(getString(R.string.filter_all) to null) + Status.entries.map { it.label() to it }
+
+        options.forEach { (text, status) ->
+            val chip = Chip(requireContext()).apply {
+                id = View.generateViewId()
+                this.text = text
+                isCheckable = true
+            }
+            chipStatus[chip.id] = status
+            binding.chipGroup.addView(chip)
+            if (status == viewModel.statusFilter.value) chip.isChecked = true
+        }
+        binding.chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            val id = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
+            viewModel.setStatusFilter(chipStatus[id])
+        }
+    }
+
+    private fun showSessionInfo() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val user = appContainer.authRepository.session.first()?.user ?: return@launch
+            binding.tvUser.text = "${user.name} · ${user.role.name.lowercase().replaceFirstChar { it.uppercase() }}"
+            binding.fabNew.isVisible = Permissions.canCreate(user.role)
         }
     }
 
