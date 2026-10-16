@@ -76,19 +76,13 @@ class TicketRepository(
         changeStatusRemote(ticket, newStatus, author).also { result ->
             if (result.getOrNull() == SaveResult.SYNCED) refreshDetail(ticket.id)
         }
-            queueStatusChange(ticket, newStatus, author)
-            Result.success(SaveResult.QUEUED)
-        } catch (e: HttpException) {
-            Result.failure(e)
-        }
-
-    suspend fun addComment(ticketId: String, author: String, text: String): Result<SaveResult> =
+    private suspend fun changeStatusRemote(ticket: Ticket, newStatus: Status, author: String): Result<SaveResult> =
         try {
-            val created = api.addComment(ticketId, CommentRequest(author, text))
-            commentDao.upsert(created.toEntity())
+            val updated = api.updateTicket(ticket.id, TicketUpdate(status = newStatus, updatedBy = author))
+            ticketDao.upsert(updated.toEntity())
             Result.success(SaveResult.SYNCED)
         } catch (e: IOException) {
-            queueComment(ticketId, author, text)
+            queueStatusChange(ticket, newStatus, author)
             Result.success(SaveResult.QUEUED)
         } catch (e: HttpException) {
             Result.failure(e)
