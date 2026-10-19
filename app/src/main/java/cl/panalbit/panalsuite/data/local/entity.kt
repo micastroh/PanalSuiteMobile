@@ -59,7 +59,7 @@ data class PendingChangeEntity(
 fun Ticket.toEntity() = TicketEntity(
     id, flowType, category, priority.name, status.name, createdAt, updatedAt,
     branch, requesterId, resolverTeam, assigneeId, description,
-    latitude, longitude, attachments.joinToString(",")
+    latitude, longitude, (attachments as List<String>?).orEmpty().joinToString(",")
 )
 
 fun TicketEntity.toDomain() = Ticket(
