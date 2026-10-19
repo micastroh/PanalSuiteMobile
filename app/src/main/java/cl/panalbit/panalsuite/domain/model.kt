@@ -23,7 +23,10 @@ data class Ticket(
     val requesterId: String,
     val resolverTeam: String,
     val assigneeId: String?,
-    val description: String
+    val description: String,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val attachments: List<String> = emptyList()
 )
 
 data class Comment(
