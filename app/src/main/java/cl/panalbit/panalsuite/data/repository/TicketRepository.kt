@@ -76,6 +76,7 @@ class TicketRepository(
         changeStatusRemote(ticket, newStatus, author).also { result ->
             if (result.getOrNull() == SaveResult.SYNCED) refreshDetail(ticket.id)
         }
+
     private suspend fun changeStatusRemote(ticket: Ticket, newStatus: Status, author: String): Result<SaveResult> =
         try {
             val updated = api.updateTicket(ticket.id, TicketUpdate(status = newStatus, updatedBy = author))
@@ -83,6 +84,18 @@ class TicketRepository(
             Result.success(SaveResult.SYNCED)
         } catch (e: IOException) {
             queueStatusChange(ticket, newStatus, author)
+            Result.success(SaveResult.QUEUED)
+        } catch (e: HttpException) {
+            Result.failure(e)
+        }
+
+    suspend fun addComment(ticketId: String, author: String, text: String): Result<SaveResult> =
+        try {
+            val created = api.addComment(ticketId, CommentRequest(author, text))
+            commentDao.upsert(created.toEntity())
+            Result.success(SaveResult.SYNCED)
+        } catch (e: IOException) {
+            queueComment(ticketId, author, text)
             Result.success(SaveResult.QUEUED)
         } catch (e: HttpException) {
             Result.failure(e)
@@ -124,7 +137,7 @@ class TicketRepository(
             historyDao.upsert(
                 HistoryEntity(
                     id = "local-${System.currentTimeMillis()}", ticketId = ticket.id, author = author,
-                    action = "Estado: ${ticket.status} -> $newStatus (pendiente)", createdAt = timestamp
+                    action = "Estado cambiado a $newStatus (pendiente de sincronizar)", createdAt = timestamp
                 )
             )
         }
