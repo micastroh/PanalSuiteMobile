@@ -30,7 +30,7 @@
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/action_logout" />
+                android:text="Cerrar sesión" />
         </LinearLayout>
 
         <TextView
@@ -47,7 +47,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="12dp"
             android:layout_marginTop="4dp"
-            android:hint="@string/hint_search">
+            android:hint="Buscar solicitudes...">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etSearch"
@@ -113,7 +113,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
-        android:contentDescription="@string/action_new_ticket"
+        android:contentDescription="Nueva solicitud"
         android:visibility="gone"
         app:srcCompat="@drawable/ic_add" />
 </FrameLayout>
