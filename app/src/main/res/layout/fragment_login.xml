@@ -13,9 +13,9 @@
         android:padding="24dp">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/login_title"
+            android:layout_width="245dp"
+            android:layout_height="37dp"
+            android:text="INICIO SESIÓN"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -23,7 +23,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            android:text="@string/login_subtitle" />
+            android:text="Accede a tu cuenta" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilEmail"
@@ -78,6 +78,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="@string/action_login" />
+            android:text="Continuar" />
     </LinearLayout>
 </ScrollView>
