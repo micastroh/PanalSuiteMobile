@@ -1,3 +1,49 @@
 <resources>
     <string name="app_name">PanalSuiteMobile</string>
+
+    <!-- Login -->
+    <string name="login_title">PanalSuite</string>
+    <string name="login_subtitle">Ingresa con tu cuenta de prueba</string>
+    <string name="hint_email">Correo</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="action_login">Ingresar</string>
+    <string name="error_required">Campo obligatorio</string>
+    <string name="error_invalid_email">Correo no válido</string>
+    <string name="error_password_short">Mínimo 8 caracteres</string>
+    <string name="error_credentials">Correo o contraseña incorrectos</string>
+    <string name="error_network">Sin conexión. Intenta nuevamente</string>
+    <string name="error_unknown">Ocurrió un error inesperado</string>
+
+    <!-- Lista -->
+    <string name="action_logout">Salir</string>
+    <string name="hint_search">Buscar solicitud</string>
+    <string name="filter_all">Todas</string>
+    <string name="empty_tickets">No hay solicitudes para mostrar</string>
+    <string name="sync_offline">Sin conexión · se muestran datos guardados</string>
+    <string name="sync_pending">%d cambio(s) pendiente(s) de sincronizar</string>
+    <string name="action_new_ticket">Nueva solicitud</string>
+
+    <!-- Detalle -->
+    <string name="action_change_status">Cambiar estado</string>
+    <string name="title_change_status">Nuevo estado</string>
+    <string name="title_comments">Comentarios</string>
+    <string name="title_history">Historial de cambios</string>
+    <string name="hint_comment">Escribe un comentario</string>
+    <string name="action_send">Enviar</string>
+    <string name="no_comments">Sin comentarios</string>
+    <string name="no_history">Sin historial</string>
+    <string name="msg_saved">Cambio guardado</string>
+    <string name="msg_queued">Sin conexión: se enviará al reconectar</string>
+    <string name="msg_forbidden">No tienes permiso para esta acción</string>
+    <string name="msg_error">No se pudo completar la acción</string>
+
+    <!-- Crear -->
+    <string name="title_create">Nueva solicitud</string>
+    <string name="hint_flow">Tipo de flujo</string>
+    <string name="hint_category">Categoría</string>
+    <string name="hint_branch">Sucursal</string>
+    <string name="hint_description">Descripción</string>
+    <string name="hint_priority">Prioridad</string>
+    <string name="action_create">Crear solicitud</string>
+    <string name="error_empty_fields">Completa todos los campos</string>
 </resources>
