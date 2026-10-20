@@ -57,8 +57,14 @@ class TicketListFragment : Fragment(R.layout.fragment_ticket_list) {
             findNavController().navigate(R.id.action_ticketList_to_create)
         }
         binding.btnLogout.setOnClickListener {
+            android.util.Log.d("Logout", "click recibido")
             viewLifecycleOwner.lifecycleScope.launch {
-                appContainer.authRepository.logout()
+                try {
+                    appContainer.authRepository.logout()
+                    android.util.Log.d("Logout", "logout terminado")
+                } catch (e: Exception) {
+                    android.util.Log.e("Logout", "error al cerrar sesión", e)
+                }
                 findNavController().navigate(R.id.action_ticketList_to_login)
             }
         }
