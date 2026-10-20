@@ -38,6 +38,6 @@
 
     <fragment
         android:id="@+id/createTicketFragment"
-        android:name="cl.panalbit.panalsuite.ui.tickets.`CreateTicketFragment.kt`"
+        android:name="cl.panalbit.panalsuite.ui.tickets.CreateTicketFragment"
         android:label="Nueva solicitud" />
 </navigation>
