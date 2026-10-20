@@ -14,13 +14,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:text="@string/title_create" />
+            android:text="Nueva Solicitud" />
 
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/hint_flow">
+            android:hint="Flujo de atención">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etFlow"
@@ -36,7 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="@string/hint_category">
+            android:hint="Categoría">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etCategory"
@@ -51,7 +51,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="@string/hint_branch">
+            android:hint="Sucursal o Sede">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etBranch"
@@ -66,7 +66,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="@string/hint_description">
+            android:hint="Detalle de la solicitud">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDescription"
@@ -81,7 +81,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="@string/hint_priority" />
+            android:text="Nivel de prioridad" />
 
         <Spinner
             android:id="@+id/spPriority"
@@ -108,6 +108,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/action_create" />
+            android:text="Enviar Solicitud" />
     </LinearLayout>
 </ScrollView>
