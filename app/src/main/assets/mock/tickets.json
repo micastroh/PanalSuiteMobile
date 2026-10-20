@@ -1,4 +1,4 @@
 [
-  {"id":"T-001","flowType":"Mesa de ayuda","category":"Falla de infraestructura","priority":"HIGH","status":"ASSIGNED","createdAt":"2026-10-01T09:00","updatedAt":"2026-10-01T09:30","branch":"Farmacia Centro","requesterId":"u1","resolverTeam":"Soporte TI","assigneeId":"u2","description":"Caja 2 sin conexión a la red."},
-  {"id":"T-002","flowType":"Gastos","category":"Soporte interno","priority":"MEDIUM","status":"NEW","createdAt":"2026-10-02T11:15","updatedAt":"2026-10-02T11:15","branch":"Tienda Alameda","requesterId":"u1","resolverTeam":"Soporte TI","assigneeId":null,"description":"Error al registrar una rendición."}
+  {"id":"T-001","flowType":"Mesa de ayuda","category":"Falla de infraestructura","priority":"HIGH","status":"ASSIGNED","createdAt":"2026-10-01T09:00","updatedAt":"2026-10-01T09:30","branch":"Farmacia Centro","requesterId":"u1","resolverTeam":"Soporte TI","assigneeId":"u2","description":"Caja 2 sin conexión a la red.","latitude":-33.4489,"longitude":-70.6693,"attachments":[]},
+  {"id":"T-002","flowType":"Gastos","category":"Soporte interno","priority":"MEDIUM","status":"NEW","createdAt":"2026-10-02T11:15","updatedAt":"2026-10-02T11:15","branch":"Tienda Alameda","requesterId":"u1","resolverTeam":"Soporte TI","assigneeId":null,"description":"Error al registrar una rendición.","latitude":null,"longitude":null,"attachments":[]}
 ]
