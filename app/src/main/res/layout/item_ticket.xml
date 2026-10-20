@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="12dp"
@@ -25,7 +26,8 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:text="#TK-1024" />
 
             <TextView
                 android:id="@+id/tvPriority"
@@ -36,7 +38,8 @@
                 android:background="@drawable/bg_badge"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="3dp"
-                android:textColor="@color/white" />
+                android:textColor="@color/white"
+                tools:text="Alta" />
 
             <TextView
                 android:id="@+id/tvStatus"
@@ -46,7 +49,8 @@
                 android:background="@drawable/bg_badge"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="3dp"
-                android:textColor="@color/white" />
+                android:textColor="@color/white"
+                tools:text="En Progreso" />
         </LinearLayout>
 
         <TextView
@@ -54,20 +58,23 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:ellipsize="end"
             android:maxLines="2"
-            android:ellipsize="end" />
+            tools:text="Falla en la conexión de red de la sucursal central." />
 
         <TextView
             android:id="@+id/tvBranch"
             style="@style/TextAppearance.Material3.BodySmall"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp" />
+            android:layout_marginTop="6dp"
+            tools:text="Sucursal: Casa Matriz" />
 
         <TextView
             android:id="@+id/tvUpdated"
             style="@style/TextAppearance.Material3.BodySmall"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            tools:text="Última actualización: 20/10/2026" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
