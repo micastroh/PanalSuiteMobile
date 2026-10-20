@@ -23,5 +23,21 @@
             app:destination="@id/loginFragment"
             app:popUpTo="@id/ticketListFragment"
             app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_ticketList_to_detail"
+            app:destination="@id/ticketDetailFragment" />
+        <action
+            android:id="@+id/action_ticketList_to_create"
+            app:destination="@id/createTicketFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/ticketDetailFragment"
+        android:name="cl.panalbit.panalsuite.ui.tickets.TicketDetailFragment"
+        android:label="Detalle" />
+
+    <fragment
+        android:id="@+id/createTicketFragment"
+        android:name="cl.panalbit.panalsuite.ui.tickets.CreateTicketFragment"
+        android:label="Nueva solicitud" />
 </navigation>
