@@ -89,6 +89,7 @@ class TicketDetailFragment : Fragment(R.layout.fragment_ticket_detail) {
         }
     }
 
+    /** Control de acceso por rol: solo se muestran las acciones permitidas. */
     private fun applyRole(user: cl.panalbit.panalsuite.domain.User?) {
         binding.btnStatus.isVisible = user != null && Permissions.canResolve(user.role)
         binding.commentBox.isVisible = user != null && Permissions.canComment(user.role)
