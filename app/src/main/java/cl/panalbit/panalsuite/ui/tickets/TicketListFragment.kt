@@ -95,6 +95,7 @@ class TicketListFragment : Fragment(R.layout.fragment_ticket_list) {
         }
     }
 
+    /** Muestra el usuario y habilita acciones según su rol. */
     private fun showSessionInfo() {
         viewLifecycleOwner.lifecycleScope.launch {
             val user = appContainer.authRepository.session.first()?.user ?: return@launch
