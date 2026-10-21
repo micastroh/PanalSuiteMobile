@@ -46,6 +46,10 @@ class TicketAdapter(
             tvPriority.backgroundTintList =
                 ColorStateList.valueOf(ContextCompat.getColor(context, ticket.priority.colorRes()))
 
+            viewPriorityBar.setBackgroundColor(
+                ContextCompat.getColor(context, ticket.priority.colorRes())
+            )
+
             root.setOnClickListener { onTicketClick(ticket) }
         }
     }
