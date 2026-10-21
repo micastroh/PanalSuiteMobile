@@ -13,12 +13,20 @@
         android:orientation="vertical"
         android:padding="32dp">
 
-        <ImageView
-            android:layout_width="72dp"
-            android:layout_height="72dp"
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
             android:layout_gravity="center_horizontal"
-            android:contentDescription="Logo"
-            app:srcCompat="@drawable/ic_logo" />
+            app:cardCornerRadius="28dp"
+            app:cardElevation="0dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Logo de PanalSuite"
+                android:scaleType="centerCrop"
+                android:src="@drawable/logo_panalsuite" />
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             style="@style/TextAppearance.Material3.HeadlineMedium"
