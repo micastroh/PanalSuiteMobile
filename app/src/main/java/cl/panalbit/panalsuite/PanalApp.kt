@@ -14,11 +14,11 @@ import kotlinx.coroutines.runBlocking
 class AppContainer(context: Context) {
     private val db = AppDatabase.getInstance(context)
     val sessionManager = SessionManager(context)
-    private val api = ApiClient.create(context) {
+    private val api = ApiClient.create {
         runBlocking { sessionManager.session.first()?.token }
     }
-    val authRepository = AuthRepository(api, sessionManager, db)
-    val ticketRepository = TicketRepository(api, db)
+    val authRepository = AuthRepository(api.auth, sessionManager, db)
+    val ticketRepository = TicketRepository(api.tickets, db)
 }
 
 class PanalApp : Application() {

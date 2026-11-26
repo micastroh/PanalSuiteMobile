@@ -22,6 +22,9 @@ interface TicketDao {
 
     @Query("DELETE FROM tickets")
     suspend fun clear()
+
+    @Query("DELETE FROM tickets WHERE id = :id")
+    suspend fun deleteById(id: String)
 }
 
 @Dao

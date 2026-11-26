@@ -3,7 +3,7 @@ package cl.panalbit.panalsuite.data.repository
 import cl.panalbit.panalsuite.data.local.AppDatabase
 import cl.panalbit.panalsuite.data.local.Session
 import cl.panalbit.panalsuite.data.local.SessionManager
-import cl.panalbit.panalsuite.data.remote.ApiService
+import cl.panalbit.panalsuite.data.remote.AuthApi
 import cl.panalbit.panalsuite.data.remote.LoginRequest
 import cl.panalbit.panalsuite.domain.User
 import java.io.IOException
@@ -13,7 +13,7 @@ import kotlinx.coroutines.withContext
 import retrofit2.HttpException
 
 class AuthRepository(
-    private val api: ApiService,
+    private val api: AuthApi,
     private val sessionManager: SessionManager,
     private val db: AppDatabase
 ) {

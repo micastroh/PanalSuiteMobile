@@ -7,7 +7,7 @@ import cl.panalbit.panalsuite.data.local.HistoryEntity
 import cl.panalbit.panalsuite.data.local.PendingChangeEntity
 import cl.panalbit.panalsuite.data.local.toDomain
 import cl.panalbit.panalsuite.data.local.toEntity
-import cl.panalbit.panalsuite.data.remote.ApiService
+import cl.panalbit.panalsuite.data.remote.TicketsApi
 import cl.panalbit.panalsuite.data.remote.CommentRequest
 import cl.panalbit.panalsuite.data.remote.CreateTicketRequest
 import cl.panalbit.panalsuite.data.remote.TicketUpdate
@@ -24,7 +24,7 @@ import retrofit2.HttpException
 enum class SaveResult { SYNCED, QUEUED }
 
 class TicketRepository(
-    private val api: ApiService,
+    private val api: TicketsApi,
     private val db: AppDatabase
 ) {
     private val ticketDao = db.ticketDao()
@@ -70,6 +70,15 @@ class TicketRepository(
         val created = api.createTicket(request)
         ticketDao.upsert(created.toEntity())
         created
+    }
+
+    suspend fun deleteTicket(ticketId: String): Result<Unit> = safeCall {
+        api.deleteTicket(ticketId)
+        db.withTransaction {
+            commentDao.deleteByTicket(ticketId)
+            historyDao.deleteByTicket(ticketId)
+            ticketDao.deleteById(ticketId)
+        }
     }
 
     suspend fun changeStatus(ticket: Ticket, newStatus: Status, author: String): Result<SaveResult> =
