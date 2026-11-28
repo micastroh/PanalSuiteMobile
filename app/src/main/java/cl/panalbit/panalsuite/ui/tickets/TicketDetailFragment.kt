@@ -15,6 +15,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import cl.panalbit.panalsuite.R
 import cl.panalbit.panalsuite.appContainer
 import cl.panalbit.panalsuite.databinding.FragmentTicketDetailBinding
+import cl.panalbit.panalsuite.domain.DueEstimate
 import cl.panalbit.panalsuite.domain.Permissions
 import cl.panalbit.panalsuite.domain.Status
 import cl.panalbit.panalsuite.ui.common.colorRes
@@ -22,6 +23,8 @@ import cl.panalbit.panalsuite.ui.common.label
 import cl.panalbit.panalsuite.ui.common.toDisplayDate
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlinx.coroutines.launch
 
 class TicketDetailFragment : Fragment(R.layout.fragment_ticket_detail) {
@@ -35,6 +38,7 @@ class TicketDetailFragment : Fragment(R.layout.fragment_ticket_detail) {
                 TicketDetailViewModel(
                     appContainer.ticketRepository,
                     appContainer.authRepository,
+                    appContainer.holidayRepository,
                     requireArguments().getString("ticketId").orEmpty()
                 )
             }
@@ -70,6 +74,11 @@ class TicketDetailFragment : Fragment(R.layout.fragment_ticket_detail) {
                 "Equipo: ${ticket.resolverTeam} · Responsable: ${ticket.assigneeId ?: "Sin asignar"}\n" +
                 "Creada: ${ticket.createdAt.toDisplayDate()} · Actualizada: ${ticket.updatedAt.toDisplayDate()}"
 
+        val due = state.due
+        val isOpen = ticket.status != Status.RESOLVED && ticket.status != Status.CLOSED
+        tvDue.isVisible = due != null && isOpen
+        if (due != null) tvDue.text = buildDueText(due)
+
         tvStatus.text = ticket.status.label()
         tvStatus.backgroundTintList =
             ColorStateList.valueOf(ContextCompat.getColor(context, ticket.status.colorRes()))
@@ -87,6 +96,17 @@ class TicketDetailFragment : Fragment(R.layout.fragment_ticket_detail) {
         } else {
             state.history.joinToString("\n") { "${it.createdAt.toDisplayDate()} · ${it.author}: ${it.action}" }
         }
+    }
+
+    private fun buildDueText(due: DueEstimate): String {
+        val formatter = DateTimeFormatter.ofPattern("EEEE dd/MM/yyyy", Locale.forLanguageTag("es-CL"))
+        val lines = mutableListOf(getString(R.string.due_estimate, due.dueDate.format(formatter), due.slaDays))
+        when {
+            !due.holidaysAvailable -> lines += getString(R.string.due_holidays_unavailable)
+            due.skippedHolidays.isNotEmpty() ->
+                lines += getString(R.string.due_holidays_skipped, due.skippedHolidays.joinToString { it.name })
+        }
+        return lines.joinToString("\n")
     }
 
     /** Control de acceso por rol: solo se muestran las acciones permitidas. */

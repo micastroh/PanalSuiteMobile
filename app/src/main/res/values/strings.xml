@@ -37,6 +37,11 @@
     <string name="msg_forbidden">No tienes permiso para esta acción</string>
     <string name="msg_error">No se pudo completar la acción</string>
 
+    <!-- Plazo estimado (API externa de feriados) -->
+    <string name="due_estimate">Plazo estimado: %1$s (SLA de %2$d días hábiles)</string>
+    <string name="due_holidays_skipped">Feriados considerados: %1$s</string>
+    <string name="due_holidays_unavailable">No se pudieron consultar los feriados; solo se omiten fines de semana.</string>
+
     <!-- Crear -->
     <string name="title_create">Nueva solicitud</string>
     <string name="hint_flow">Tipo de flujo</string>
