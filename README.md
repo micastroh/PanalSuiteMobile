@@ -14,8 +14,8 @@ Aplicación móvil de **mesa de ayuda para sucursales de farmacia**: los usuario
 
 | Integrante | Rol principal | GitHub |
 |---|---|---|
-| _Nombre Apellido_ | _(ej. app móvil)_ | _@usuario_ |
-| _Nombre Apellido_ | _(ej. microservicios)_ | _@usuario_ |
+| Isidora Carreño | auth-service, conexión app-microservicios, migración a Compose | @usuario-isidora |
+| Millaray Castro | tickets-service, repositorios, ViewModels y pantallas |@usuario-millaray |
 
 ## 3. Funcionalidades
 
