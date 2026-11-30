@@ -18,5 +18,3 @@ local.properties
 microservices/**/data/
 microservices/**/target/
 
-# Release signing keystore and APKs
-release/
