@@ -23,9 +23,21 @@ import retrofit2.HttpException
 
 enum class SaveResult { SYNCED, QUEUED }
 
+/** Runs several database operations atomically. Abstracted so the repository can be unit tested. */
+interface TransactionRunner {
+    suspend fun inTransaction(block: suspend () -> Unit)
+}
+
+class RoomTransactionRunner(private val db: AppDatabase) : TransactionRunner {
+    override suspend fun inTransaction(block: suspend () -> Unit) {
+        db.withTransaction { block() }
+    }
+}
+
 class TicketRepository(
     private val api: TicketsApi,
-    private val db: AppDatabase
+    db: AppDatabase,
+    private val transactions: TransactionRunner = RoomTransactionRunner(db)
 ) {
     private val ticketDao = db.ticketDao()
     private val commentDao = db.commentDao()
@@ -49,7 +61,7 @@ class TicketRepository(
     suspend fun refreshTickets(): Result<Unit> = safeCall {
         syncPending()
         val remote = api.getTickets()
-        db.withTransaction {
+        transactions.inTransaction {
             if (pendingDao.getAll().isEmpty()) ticketDao.clear()
             ticketDao.upsertAll(remote.map { it.toEntity() })
         }
@@ -58,7 +70,7 @@ class TicketRepository(
     suspend fun refreshDetail(ticketId: String): Result<Unit> = safeCall {
         val comments = api.getComments(ticketId)
         val history = api.getHistory(ticketId)
-        db.withTransaction {
+        transactions.inTransaction {
             commentDao.deleteByTicket(ticketId)
             commentDao.upsertAll(comments.map { it.toEntity() })
             historyDao.deleteByTicket(ticketId)
@@ -74,7 +86,7 @@ class TicketRepository(
 
     suspend fun deleteTicket(ticketId: String): Result<Unit> = safeCall {
         api.deleteTicket(ticketId)
-        db.withTransaction {
+        transactions.inTransaction {
             commentDao.deleteByTicket(ticketId)
             historyDao.deleteByTicket(ticketId)
             ticketDao.deleteById(ticketId)
@@ -135,7 +147,7 @@ class TicketRepository(
 
     private suspend fun queueStatusChange(ticket: Ticket, newStatus: Status, author: String) {
         val timestamp = now()
-        db.withTransaction {
+        transactions.inTransaction {
             pendingDao.insert(
                 PendingChangeEntity(
                     ticketId = ticket.id, newStatus = newStatus.name,
@@ -154,7 +166,7 @@ class TicketRepository(
 
     private suspend fun queueComment(ticketId: String, author: String, text: String) {
         val timestamp = now()
-        db.withTransaction {
+        transactions.inTransaction {
             pendingDao.insert(
                 PendingChangeEntity(
                     ticketId = ticketId, newStatus = null,

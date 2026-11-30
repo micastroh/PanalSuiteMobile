@@ -17,9 +17,13 @@ import retrofit2.http.Path
 object ApiConfig {
     // Emulador de Android Studio: 10.0.2.2 es el PC donde corren los microservicios.
     // Celular real: reemplaza por la IP del PC en la red WiFi (ej. "192.168.1.20").
-    const val HOST = "192.168.0.11"
+    const val HOST = "10.0.2.2"
     const val AUTH_BASE_URL = "http://$HOST:8081/"
     const val TICKETS_BASE_URL = "http://$HOST:8082/"
+
+    // API externa (feriados). No usa el token de la sesión.
+    const val HOLIDAYS_BASE_URL = "https://date.nager.at/"
+    const val HOLIDAYS_COUNTRY = "CL"
 }
 
 /** auth-service (puerto 8081). */
@@ -42,6 +46,14 @@ interface TicketsApi {
 class ApiServices(val auth: AuthApi, val tickets: TicketsApi)
 
 object ApiClient {
+    /** Cliente aparte, sin interceptor: el token de la sesión nunca se envía a la API externa. */
+    fun createHolidaysApi(): HolidaysApi = Retrofit.Builder()
+        .baseUrl(ApiConfig.HOLIDAYS_BASE_URL)
+        .client(OkHttpClient())
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+        .create(HolidaysApi::class.java)
+
     /** [tokenProvider] entrega el token de la sesión actual (o null si no hay sesión). */
     fun create(tokenProvider: () -> String?): ApiServices {
         val client = OkHttpClient.Builder()

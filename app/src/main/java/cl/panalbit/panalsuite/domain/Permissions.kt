@@ -8,4 +8,5 @@ object Permissions {
     fun canSeeSummary(role: Role) =
         role == Role.SUPERVISOR || role == Role.MANAGEMENT || role == Role.ADMIN
     fun canManageUsers(role: Role) = role == Role.ADMIN
+    fun canDelete(role: Role) = role == Role.ADMIN
 }

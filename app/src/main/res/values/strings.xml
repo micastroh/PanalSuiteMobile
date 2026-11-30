@@ -7,6 +7,8 @@
     <string name="hint_email">Correo</string>
     <string name="hint_password">Contraseña</string>
     <string name="action_login">Ingresar</string>
+    <string name="action_show">Ver</string>
+    <string name="action_hide">Ocultar</string>
     <string name="error_required">Campo obligatorio</string>
     <string name="error_invalid_email">Correo no válido</string>
     <string name="error_password_short">Mínimo 8 caracteres</string>
@@ -15,6 +17,7 @@
     <string name="error_unknown">Ocurrió un error inesperado</string>
 
     <!-- Lista -->
+    <string name="title_tickets">Solicitudes</string>
     <string name="action_logout">Salir</string>
     <string name="hint_search">Buscar solicitud</string>
     <string name="filter_all">Todas</string>
@@ -36,6 +39,23 @@
     <string name="msg_queued">Sin conexión: se enviará al reconectar</string>
     <string name="msg_forbidden">No tienes permiso para esta acción</string>
     <string name="msg_error">No se pudo completar la acción</string>
+
+    <!-- Plazo estimado (API externa de feriados) -->
+    <string name="due_estimate">Plazo estimado: %1$s (SLA de %2$d días hábiles)</string>
+    <string name="due_holidays_skipped">Feriados considerados: %1$s</string>
+    <string name="due_holidays_unavailable">No se pudieron consultar los feriados; solo se omiten fines de semana.</string>
+
+    <!-- Eliminar, ubicación y mapa -->
+    <string name="action_back">Volver</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="title_delete_ticket">Eliminar solicitud</string>
+    <string name="msg_delete_confirm">Esta acción no se puede deshacer.</string>
+    <string name="label_location">Ubicación: %1$.5f, %2$.5f</string>
+    <string name="action_see_map">Ver en el mapa</string>
+    <string name="action_use_location">Usar mi ubicación</string>
+    <string name="msg_location_denied">Sin permiso de ubicación</string>
+    <string name="msg_location_unavailable">No se pudo obtener la ubicación. Activa el GPS e intenta de nuevo.</string>
 
     <!-- Crear -->
     <string name="title_create">Nueva solicitud</string>

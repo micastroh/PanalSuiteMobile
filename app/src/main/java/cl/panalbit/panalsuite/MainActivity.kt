@@ -1,5 +1,19 @@
 package cl.panalbit.panalsuite
 
-import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import cl.panalbit.panalsuite.ui.common.rememberAppContainer
+import cl.panalbit.panalsuite.ui.navigation.PanalNavHost
+import cl.panalbit.panalsuite.ui.theme.PanalSuiteTheme
 
-class MainActivity : AppCompatActivity(R.layout.activity_main)
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            PanalSuiteTheme {
+                PanalNavHost(rememberAppContainer())
+            }
+        }
+    }
+}

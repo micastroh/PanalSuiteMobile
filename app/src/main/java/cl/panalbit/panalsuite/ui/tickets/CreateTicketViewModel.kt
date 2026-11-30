@@ -31,7 +31,15 @@ class CreateTicketViewModel(
     private val _state = MutableStateFlow(CreateUiState())
     val state: StateFlow<CreateUiState> = _state.asStateFlow()
 
-    fun create(flow: String, category: String, branch: String, priority: Priority, description: String) {
+    fun create(
+        flow: String,
+        category: String,
+        branch: String,
+        priority: Priority,
+        description: String,
+        latitude: Double? = null,
+        longitude: Double? = null
+    ) {
         if (_state.value.isLoading) return
         if (listOf(flow, category, branch, description).any { it.isBlank() }) {
             _state.update { it.copy(error = CreateError.EMPTY_FIELDS) }
@@ -47,7 +55,9 @@ class CreateTicketViewModel(
                 branch = branch.trim(),
                 requesterId = user.id,
                 resolverTeam = "Soporte TI",
-                description = description.trim()
+                description = description.trim(),
+                latitude = latitude,
+                longitude = longitude
             )
             repository.createTicket(request)
                 .onSuccess { _state.update { it.copy(isLoading = false, created = true) } }

@@ -18,7 +18,8 @@ data class CreateTicketRequest(
     val branch: String,
     val requesterId: String,
     val resolverTeam: String,
-    val description: String
+    val description: String,
+    val latitude: Double? = null,
+    val longitude: Double? = null
 )
 data class CommentRequest(val author: String, val text: String)
-data class MockUser(val email: String, val password: String, val user: User)

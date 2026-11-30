@@ -42,7 +42,7 @@ class LoginViewModel(private val repository: AuthRepository) : ViewModel() {
     }
 
     fun onEmailChanged(value: String) {
-        val filtered = Validators.filterEmail(value)
+        val filtered = Validators.filterEmail(value).take(Validators.MAX_EMAIL_LENGTH)
         _state.update {
             it.copy(
                 email = filtered,
@@ -53,7 +53,7 @@ class LoginViewModel(private val repository: AuthRepository) : ViewModel() {
     }
 
     fun onPasswordChanged(value: String) {
-        val filtered = Validators.filterPassword(value)
+        val filtered = Validators.filterPassword(value).take(Validators.MAX_PASSWORD_LENGTH)
         _state.update {
             it.copy(
                 password = filtered,

@@ -1,13 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.PanalSuiteMobile" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">#AEC6FF</item>
-        <item name="colorOnPrimary">#002D6C</item>
-        <item name="colorPrimaryContainer">#00429B</item>
-        <item name="colorOnPrimaryContainer">#D9E3FF</item>
-        <item name="android:colorBackground">#111318</item>
-        <item name="colorSurface">#111318</item>
-        <item name="colorOnSurface">#E2E2E9</item>
-        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.PanalSuite.Medium</item>
-    </style>
+    <style name="Theme.PanalSuiteMobile" parent="android:Theme.Material.NoActionBar" />
 </resources>

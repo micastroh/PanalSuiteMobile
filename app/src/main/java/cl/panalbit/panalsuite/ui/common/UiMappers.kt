@@ -1,7 +1,6 @@
 package cl.panalbit.panalsuite.ui.common
 
-import androidx.annotation.ColorRes
-import cl.panalbit.panalsuite.R
+import androidx.compose.ui.graphics.Color
 import cl.panalbit.panalsuite.domain.Priority
 import cl.panalbit.panalsuite.domain.Status
 
@@ -13,13 +12,12 @@ fun Status.label(): String = when (this) {
     Status.CLOSED -> "Cerrada"
 }
 
-@ColorRes
-fun Status.colorRes(): Int = when (this) {
-    Status.NEW -> R.color.status_new
-    Status.ASSIGNED -> R.color.status_assigned
-    Status.IN_PROGRESS -> R.color.status_in_progress
-    Status.RESOLVED -> R.color.status_resolved
-    Status.CLOSED -> R.color.status_closed
+fun Status.color(): Color = when (this) {
+    Status.NEW -> Color(0xFF1565C0)
+    Status.ASSIGNED -> Color(0xFF6A1B9A)
+    Status.IN_PROGRESS -> Color(0xFF00838F)
+    Status.RESOLVED -> Color(0xFF2E7D32)
+    Status.CLOSED -> Color(0xFF616161)
 }
 
 fun Priority.label(): String = when (this) {
@@ -29,12 +27,11 @@ fun Priority.label(): String = when (this) {
     Priority.CRITICAL -> "Crítica"
 }
 
-@ColorRes
-fun Priority.colorRes(): Int = when (this) {
-    Priority.LOW -> R.color.priority_low
-    Priority.MEDIUM -> R.color.priority_medium
-    Priority.HIGH -> R.color.priority_high
-    Priority.CRITICAL -> R.color.priority_critical
+fun Priority.color(): Color = when (this) {
+    Priority.LOW -> Color(0xFF546E7A)
+    Priority.MEDIUM -> Color(0xFFB26A00)
+    Priority.HIGH -> Color(0xFFE65100)
+    Priority.CRITICAL -> Color(0xFFB71C1C)
 }
 
 fun String.toDisplayDate(): String = replace('T', ' ')
