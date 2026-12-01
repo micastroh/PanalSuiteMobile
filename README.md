@@ -1,6 +1,6 @@
 # PanalSuite Mobile
 
-Aplicación móvil de **mesa de ayuda para sucursales de farmacia**: los usuarios crean solicitudes (tickets), los resolutores las atienden y la gerencia las supervisa. La app se conecta a **dos microservicios propios en Spring Boot** y a **una API externa** (feriados de Chile).
+Aplicación móvil de **mesa de ayuda **: los usuarios crean solicitudes (tickets), los resolutores las atienden y la gerencia las supervisa. La app se conecta a **dos microservicios propios en Spring Boot** y a **una API externa** (feriados de Chile).
 
 > Encargo Parte A · DSY1105 Desarrollo de Aplicaciones Móviles
 
